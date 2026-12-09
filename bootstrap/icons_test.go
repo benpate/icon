@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/benpate/derp"
-	"github.com/benpate/derp/plugins"
+	"github.com/benpate/derp/reporters"
 	"github.com/benpate/icon"
 	"github.com/stretchr/testify/require"
 )
@@ -126,8 +126,8 @@ func captureReports(t *testing.T) *[]error {
 	t.Helper()
 
 	reported := make([]error, 0)
-	derp.SetPlugins(captureReporter{errors: &reported})
-	t.Cleanup(func() { derp.SetPlugins(plugins.JSON{}) })
+	derp.SetReporters(captureReporter{errors: &reported})
+	t.Cleanup(func() { derp.SetReporters(reporters.JSON{}) })
 
 	return &reported
 }
